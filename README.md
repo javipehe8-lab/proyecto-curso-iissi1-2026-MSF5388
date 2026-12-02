@@ -340,8 +340,10 @@ El modelo se encuentra en 3FN ya que todos los atributos son atómicos, las clav
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+En el modelo conceptual se identifica la jerarquía Usuario, con las subclases Cliente y Administrador, que es completa y disjunta. Hemos optado por la estrategia de una relación para cada clase de la jerarquía, por lo que obtenemos las relaciones Usuarios, Clientes y Administradores, donde la clave primaria de cada subclase es a su vez clave ajena a Usuarios.
 
+Hemos elegido esta estrategia porque el correo y la contraseña son comunes a todos los usuarios y se usan en el inicio de sesión (R.F.05.01), por lo que conviene una única relación. De esta forma la clave alternativa sobre el correo garantiza que no se repita entre clientes y administradores, lo cual que no sería posible con una relación para cada subclase. Además se evitan los valores nulos que podrían haber aparecido con una única relación para toda la jerarquía, en la que los administradores no tendrían DNI, nombre, apellidos ni fecha de nacimiento, y los clientes no tendrían token. Por último la relación Contratos puede referenciar directamente a Clientes, asegurando que solo los clientes formalicen contratos.
+Las restricciones de la jerarquía, completa y disjunta, no pueden expresarse mediante claves: todo usuario debe aparecer en Clientes o en Administradores, pero nunca en ambas.
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
