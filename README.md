@@ -298,10 +298,15 @@ Estado no válido. En la fecha del contrato Cristóbal Soria tiene 23 años, por
 ## 7. Modelo relacional en 3FN
 
 Usuario(!id, #correo, contraseña)
+
 Administrador(!id, #@usuarioId, #tokenAdministrador)
+
 Cliente(!id, #@usuarioId, #dni, nombre, apellido1, apellido2, fechaNacimiento)
+
 Vehiculo(!id, #matrícula, modelo, color, tipoVehiculo)
+
 Contrato(!id, @clienteId, #(@vehiculoId, fechaContrato), fechaExpiracion, tipoContrato, cuota, tipoSeguro)
+
 Incidencia(!id, @contratoId, fecha, gravedad, descripción)
 
 Dominios:
