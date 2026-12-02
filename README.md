@@ -297,33 +297,12 @@ Estado no válido. En la fecha del contrato Cristóbal Soria tiene 23 años, por
 
 ## 7. Modelo relacional en 3FN
 
-Usuarios(usuarioId, correo, contraseña)
-- PK(usuarioId)
-- AK(correo)
-
-Administradores(usuarioId, tokenAdministrador)
-- PK(usuarioId)
-- FK(usuarioId)/Usuarios
-- AK(tokenAdministrador)
-
-Clientes(usuarioId, dni, nombre, apellido1, apellido2, fechaNacimiento)
-- PK(usuarioId)
-- FK(usuarioId)/Usuarios
-- AK(dni)
-
-Vehículos(vehiculoId, matrícula, modelo, color, tipoVehiculo)
-- PK(vehiculoId)
-- AK(matrícula)
-
-Contratos(contratoId, usuarioId, vehiculoId, fechaContrato, fechaExpiracion, tipoContrato, cuota, tipoSeguro)
-- PK(contratoId)
-- FK(usuarioId)/Clientes
-- FK(vehiculoId)/Vehículos
-- AK(vehiculoId, fechaContrato)
-
-Incidencias(incidenciaId, contratoId, fecha, gravedad, descripción)
-- PK(incidenciaId)
-- FK(contratoId)/Contratos
+Usuario(!id, #correo, contraseña)
+Administrador(!id, #@usuarioId, #tokenAdministrador)
+Cliente(!id, #@usuarioId, #dni, nombre, apellido1, apellido2, fechaNacimiento)
+Vehiculo(!id, #matrícula, modelo, color, tipoVehiculo)
+Contrato(!id, @clienteId, #(@vehiculoId, fechaContrato), fechaExpiracion, tipoContrato, cuota, tipoSeguro)
+Incidencia(!id, @contratoId, fecha, gravedad, descripción)
 
 Dominios:
 - correo: cadenas de hasta 100 caracteres con formato de correo electrónico.
@@ -336,7 +315,7 @@ Dominios:
 - tipoSeguro: BASICO o COMPLETO. Si el contrato no incluye seguro, toma el valor nulo.
 - gravedad: LEVE, MODERADA o ALTA.
 
-El modelo se encuentra en 3FN ya que todos los atributos son atómicos, las claves primarias son simples, por lo que no existen dependencias parciales, y no existen dependencias transitivas. La edad del cliente no se almacena, sino que se calcula a partir de su fecha de nacimiento y la cuota se guarda en cada contrato por ser el importe acordado en el momento de la formalización.
+El modelo está en 3FN ya que todos los atributos son atómicos, las claves primarias son simples, por lo que no existen dependencias parciales, y no existen dependencias transitivas. La edad del cliente no se almacena, sino que se calcula a partir de su fecha de nacimiento y la cuota se guarda en cada contrato por ser el importe acordado en el momento de la formalización.
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
