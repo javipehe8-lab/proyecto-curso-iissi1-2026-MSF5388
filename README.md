@@ -253,6 +253,9 @@ Es válido ya que su fecha de nacimiento cumple con la RN02 sobre la edad mínim
 Descripción: El cliente Cristóbal Soria, nacido el 10/05/2003, contrata el vehículo mediante el contrato anual ct2, desde el 01/09/2026 hasta el 01/09/2027, eligiendo el seguro básico.
 Estado no válido. En la fecha del contrato Cristóbal Soria tiene 23 años, por lo que no puede contratar el seguro básico. Incumple la regla de negocio RN02 por lo que el sistema debe impedir que se registre el contrato ct2 con ese tipo de seguro.
 
+<img width="693" height="364" alt="imagen" src="https://github.com/user-attachments/assets/3d7f836a-b24d-47f1-abb6-ac0582c2da17" />
+
+Descripción: El cliente, de nuevo, Cristóbal Soria ha alquilado dos vehículos, cumpliendo con la regla de poder alquilar varios coches y tener varios contratos de forma simultánea. Pero el estado final es inconsistente debido a que ambos vehículos son el mismo, es decir ha alquilado el mismo vehículo (matrícula) dos veces en distintos contratos.
 ## 6. Matrices de trazabilidad
 
 
