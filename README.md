@@ -1,7 +1,7 @@
 # RentingUS
 
 <img width="1200" height="896" alt="imagen" src="https://github.com/user-attachments/assets/c091f387-3eb0-4f02-ad0a-8fd5c088b434" />
-
+*Hecho por Héctor Lasanha*
 ## Miembros del grupo
 
 1. Pareja Buzón, José Alberto
