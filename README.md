@@ -306,11 +306,11 @@ Administrador(!id, @usuarioId, #tokenAdministrador)
 
 Cliente(!id, @usuarioId, #(dni, nombre, apellido1, apellido2, fechaNacimiento))
 
-Vehiculo(!id, #matrícula, modelo, color, tipoVehiculo)
+Vehiculo(!id, #(matrícula, modelo, color, tipoVehiculo))
 
-Contrato(!id, @clienteId, #(@vehiculoId, fechaContrato), fechaExpiracion, #tipoContrato, cuota, tipoSeguro)
+Contrato(!id, @clienteId, #(@vehiculoId, fechaContrato, fechaExpiracion, #tipoContrato, cuota, tipoSeguro))
 
-Incidencia(!id, @contratoId, fecha, gravedad, descripción)
+Incidencia(!id, @contratoId, #(fecha, gravedad, descripción))
 
 Dominios:
 - correo: cadenas de hasta 100 caracteres con formato de correo electrónico.
