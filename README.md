@@ -305,15 +305,18 @@ Descripción: El cliente, de nuevo, Cristóbal Soria ha alquilado dos vehículos
 
 Usuario(!id, #correo, contraseña)
 
-Administrador(!id, @usuarioId, #tokenAdministrador)
+Administrador(!id, @#usuarioId, #tokenAdministrador)
 
-Cliente(!id, @usuarioId, #(dni, nombre, apellido1, apellido2, fechaNacimiento))
+Cliente(!id, @#usuarioId, #dni, nombre, apellido1, apellido2, fechaNacimiento)
 
-Vehiculo(!id, #(matrícula, modelo, color, tipoVehiculo))
+Vehiculo(!id, #matrícula, modelo, color, tipoVehiculo)
 
-Contrato(!id, @clienteId, #(@vehiculoId, fechaContrato, fechaExpiracion, #tipoContrato, cuota, tipoSeguro))
+Contrato(!id, @clienteId, @vehiculoId, fechaContrato, fechaExpiracion, tipoContrato, cuota, tipoSeguro)
+- Clave alternativa: #(vehiculoId, fechaContrato)
 
-Incidencia(!id, @contratoId, #(fecha, gravedad, descripción))
+Incidencia(!id, @contratoId, fecha, gravedad, descripción)
+
+Notación: ! clave primaria, @ clave ajena, # clave alternativa (única).
 
 Dominios:
 - correo: cadenas de hasta 100 caracteres con formato de correo electrónico.
