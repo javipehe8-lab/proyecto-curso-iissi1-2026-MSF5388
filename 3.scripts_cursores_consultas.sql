@@ -32,3 +32,10 @@ FROM clientes
 JOIN contratos ON contratos.clienteId = clientes.id
 JOIN incidencias ON incidencias.contratoId = contratos.id
 WHERE incidencias.gravedad = 'ALTA';
+
+-- 5: ingresos totales (suma de cuotas) por tipo de vehículo --
+select vehiculos.tipoVehiculo, COUNT(contratos.id) as numContratos, SUM(contratos.cuota) as ingresos
+from vehiculos
+join contratos on contratos.vehiculoId = vehiculos.id
+group by vehiculos.tipoVehiculo
+order by ingresos desc;
