@@ -26,3 +26,9 @@ ORDER BY recuento DESC
 LIMIT 1;
 
 --4. Obtenga los clientes (nombre y apellidos) que tienen al menos una incidencia de gravedad "alta", sin que salgan repetidos. --
+
+SELECT DISTINCT clientes.nombre, clientes.apellido1, clientes.apellido2
+FROM clientes
+JOIN contratos ON contratos.clienteId = clientes.id
+JOIN incidencias ON incidencias.contratoId = contratos.id
+WHERE incidencias.gravedad = 'ALTA';
