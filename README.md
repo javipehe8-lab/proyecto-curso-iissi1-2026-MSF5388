@@ -43,7 +43,7 @@ Como administrador, quiero gestionar los perfiles de los usuarios que se registr
 
 RG-05 (Inicio de sesión de usuarios):
 
-Como usuario, quiero poder acceder con mis credenciales a mi información relacionada con RentingUS, para comprobar el estado del contrato y incidencias registradas.
+Como usuario, quiero poder acceder con mis credenciales a mi información relacionada con RentingUS, para comprobar el estado del contrato e incidencias registradas.
 
 
 ### 3.2. Usuarios del sistema
