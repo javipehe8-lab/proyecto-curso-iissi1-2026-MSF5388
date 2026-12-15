@@ -15,7 +15,7 @@ Los jóvenes de hoy en día no tenemos tiempo para decidirnos por qué coche com
 
 En RentingUS podrás disfrutar, mediante una tarifa plana, de un renting anual de coches, eligiendo entre más de 30 modelos distintos. Nuestra aplicación permite gestionar todo el ciclo de vida del arrendamiento: desde la visualización del catálogo y contratación, hasta la gestión de documentación y seguros obligatorios, que se suman a la cuota anual de forma sencilla.
 
-Actualmente disponemos de un catálogo con 32 modelos de vehículos que cualquier conductor puede rentar en modalidad anual, bienal o trienal, cada una con su tarifa correspondiente, incluyendo una modalidad de tarifa Ultimate de exclusividad anual. Los clientes gestionan todos los pagos por la aplicación y son responsables de las incidencias (multas o accidentes), las cuales deben ser registradas directamente en el sistema.
+Actualmente disponemos de un catálogo con 32 modelos de vehículos que cualquier conductor puede rentar en modalidad anual, bienal o trienal, cada una con su tarifa correspondiente. Los clientes gestionan todos los pagos por la aplicación y son responsables de las incidencias (multas o accidentes), las cuales deben ser registradas directamente en el sistema.
 
 
 ## 2. Glosario de términos
