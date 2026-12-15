@@ -337,27 +337,6 @@ En el modelo conceptual se identifica la jerarquía Usuario, con las subclases C
 
 Hemos elegido esta estrategia porque el correo y la contraseña son comunes a todos los usuarios y se usan en el inicio de sesión (R.F.05.01), por lo que conviene guardarlos en una única relación. Así, la clave alternativa sobre el correo garantiza que no se repita entre clientes y administradores, lo cual no sería posible con una relación para cada subclase. Además, se evitan los valores nulos que aparecerían con una única relación para toda la jerarquía, en la que los administradores no tendrían DNI, nombre, apellidos ni fecha de nacimiento, y los clientes no tendrían token. Por último, la relación Contrato puede referenciar directamente a Cliente, asegurando que solo los clientes formalicen contratos.
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
 ## Referencias
