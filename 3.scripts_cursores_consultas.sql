@@ -45,7 +45,7 @@ FROM vehiculos
 join contratos on contratos.vehiculoId = vehiculos.id
 WHERE vehiculos.tipoVehiculo = "OTRO"
 AND  vehiculos.matrícula LIKE "0%"
-GROUP BY vehiculos.id -- Aqui es donde da paso al select.
+GROUP BY vehiculos.id 
 ORDER BY ingresos desc
 LIMIT 1;
 
