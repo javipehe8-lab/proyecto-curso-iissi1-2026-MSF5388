@@ -1,3 +1,5 @@
+-- funciones
+
 -- Devuelve la edad que tiene una persona en una fecha dada
 -- (R.F.01.03, R.N.02 y R.N.03)
 DELIMITER //
@@ -41,7 +43,36 @@ BEGIN
 END //
 DELIMITER ;
 
+-- Indica si un vehículo está disponible, es decir, si no tiene ningún contrato vigente
+-- (contratos cuya fecha de expiración es posterior a la fecha actual) (R.F.02.01)
+DELIMITER //
+CREATE OR REPLACE FUNCTION fVehiculoDisponible(vId INT) RETURNS BOOLEAN
+BEGIN
+    RETURN NOT EXISTS (
+        SELECT *
+        FROM contratos
+        WHERE contratos.vehiculoId = vId
+            AND contratos.fechaExpiracion > CURDATE()
+    );
+END //
+DELIMITER ;
 
+-- Indica si el correo y la contraseña introducidos corresponden a un usuario (R.F.05.01)
+DELIMITER //
+CREATE OR REPLACE FUNCTION fCredencialesCorrectas(pCorreo VARCHAR(100), pContraseña VARCHAR(255))
+    RETURNS BOOLEAN
+BEGIN
+    RETURN EXISTS (
+        SELECT *
+        FROM usuarios
+        WHERE usuarios.correo = pCorreo
+            AND usuarios.contraseña = pContraseña
+    );
+END //
+DELIMITER ;
+
+
+-- procedimientos 
 
 -- R.F.01.04. Registrarse como cliente
 DELIMITER //
@@ -113,4 +144,16 @@ BEGIN
         VALUES (pContratoId, pFecha, pGravedad, pDescripcion);
 END //
 DELIMITER ;
+
+-- R.F.02.03. Dar de alta un vehículo
+
+DELIMITER //
+CREATE OR REPLACE PROCEDURE pAltaVehiculo(pMatricula CHAR(7), pModelo VARCHAR(100),
+    pColor VARCHAR(30), pTipoVehiculo VARCHAR(10))
+BEGIN
+    INSERT INTO vehiculos (matrícula, modelo, color, tipoVehiculo)
+        VALUES (pMatricula, pModelo, pColor, pTipoVehiculo);
+END //
+DELIMITER ;
+
 
