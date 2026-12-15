@@ -12,7 +12,7 @@ LIMIT 1;
 SELECT vehiculos.*
 FROM vehiculos
 WHERE vehiculos.tipoVehiculo = "MOTO"
-AND vehiculos.matrícula LIKE "1%"
+AND vehiculos.matrícula LIKE "1%";
 
 -- 3. El vehículo que más veces se ha alquilado 
 
